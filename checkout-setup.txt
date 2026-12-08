@@ -1,0 +1,42 @@
+EYIYCE STUDIOS — UPDATED SHOP & CART
+
+Deploy the full contents of this ZIP to your website, preserving the folders.
+The ZIP contains the complete site, not just the modified pages.
+
+WHAT CHANGED
+- Oraimo storefront copy now presents Eyiyce Studios as the store.
+- Removed selection-ranking explanations, resale wording and comparisons with Oraimo's direct-store prices.
+- Price labels now simply say Price.
+- Removed imported review snapshots and source-check rows from visible product pages.
+- All 30 Oraimo products have Add to cart on the listing and detail pages.
+- Services and packages can be added to the same cart from their catalogue and detail pages.
+- Cart quantities, removal, separate monthly totals and saved selections.
+- Checkout includes customer contacts, delivery or pickup, address and notes.
+- Complete order prepares one WhatsApp message to +237 673 455 986 and submits an email copy to eyiycestudios@gmail.com.
+
+ONE-TIME EMAIL ACTIVATION
+Email submission uses FormSubmit and requires activation by the mailbox owner.
+1. Deploy this website on your final HTTPS domain.
+2. Place one small test order through the cart using your own contact details.
+3. Check eyiycestudios@gmail.com (including Spam) for the FormSubmit activation email, and click its confirmation link.
+4. Place a second test order and verify that its email reaches your inbox.
+If FormSubmit requests approval for another domain, activate that domain too.
+No account password or secret key is stored in the website.
+FormSubmit receives customer contact details and the order to forward the email.
+The checkout discloses that the order and contacts are submitted by email.
+
+WHATSAPP
+WhatsApp requires the customer to tap Send. A website cannot silently send a WhatsApp message through a wa.me link.
+The cart always displays an Open order in WhatsApp link in case the browser blocks a new tab.
+
+EMAIL STATUS AND FALLBACK
+An accepted submission means the email relay accepted the request, not proof of inbox delivery. Until activation is complete, email delivery is not ready.
+If the relay fails or times out, checkout explains this and keeps the cart intact, with WhatsApp and a manual email link available.
+Orders are retained in the cart until customers remove them, so a failed or interrupted checkout does not lose their selection.
+No payment is taken on the site. Stock, delivery charges and final service scope are confirmed before payment.
+
+VERIFICATION
+Cart calculations and combined order summaries were checked with automated tests.
+DOM interaction checks cover cart rendering, add/decrease/remove, combined totals, saved selections, checkout payloads and email failure recovery. External requests were simulated; no messages were sent.
+Rendered browser/mobile checks could not run because the test browser download failed.
+Real email delivery must be checked after activation as described above.

@@ -1,0 +1,660 @@
+:root {
+    --detail-red: #990000;
+    --detail-red-dark: #650000;
+    --detail-red-soft: #f8eaea;
+    --detail-ink: #171717;
+    --detail-muted: #6d6767;
+    --detail-paper: #f6f3f2;
+    --detail-line: #e3dedd;
+    --detail-green: #168a48;
+}
+
+.service-detail-page {
+    color: var(--detail-ink);
+    background: var(--detail-paper);
+}
+
+.service-detail-page #nav {
+    background: #0b0b0b;
+}
+
+.service-detail-page #nav .nav-link--cta {
+    margin-left: 8px;
+    padding-right: 18px !important;
+    padding-left: 18px !important;
+    color: #fff !important;
+    background: var(--detail-red);
+    border-radius: 999px;
+}
+
+.service-shell {
+    width: min(1160px, calc(100% - 40px));
+    margin: 0 auto;
+}
+
+.service-breadcrumbs {
+    padding: 122px 0 20px;
+    color: var(--detail-muted);
+    font: 700 12px/1.5 "Raleway", sans-serif;
+}
+
+.service-breadcrumbs a {
+    color: var(--detail-red);
+}
+
+.service-breadcrumbs span {
+    padding: 0 8px;
+    color: #aaa;
+}
+
+.service-hero {
+    padding: 20px 0 80px;
+}
+
+.service-hero__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(360px, .95fr);
+    gap: 52px;
+    align-items: center;
+}
+
+.service-kicker {
+    display: inline-flex;
+    gap: 8px;
+    align-items: center;
+    margin-bottom: 18px;
+    padding: 8px 13px;
+    color: var(--detail-red);
+    font: 800 11px/1 "Raleway", sans-serif;
+    letter-spacing: .09em;
+    text-transform: uppercase;
+    background: var(--detail-red-soft);
+    border: 1px solid #eccbcb;
+    border-radius: 999px;
+}
+
+.service-hero h1 {
+    margin: 0 0 18px;
+    color: var(--detail-ink);
+    font-size: clamp(40px, 6vw, 68px);
+    line-height: 1;
+    letter-spacing: -.045em;
+}
+
+.service-hero__lead {
+    max-width: 670px;
+    margin-bottom: 24px;
+    color: var(--detail-muted);
+    font: 500 18px/1.7 "Raleway", sans-serif;
+}
+
+.service-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 26px;
+}
+
+.service-meta span {
+    display: inline-flex;
+    gap: 7px;
+    align-items: center;
+    padding: 9px 12px;
+    color: #4c4747;
+    font: 700 12px/1.25 "Raleway", sans-serif;
+    background: #fff;
+    border: 1px solid var(--detail-line);
+    border-radius: 8px;
+}
+
+.service-meta i {
+    color: var(--detail-red);
+    font-size: 17px;
+}
+
+.service-price-box {
+    max-width: 560px;
+    padding: 22px;
+    display: flex;
+    gap: 18px;
+    align-items: center;
+    justify-content: space-between;
+    background: #fff;
+    border: 1px solid #dcc9c9;
+    border-left: 5px solid var(--detail-red);
+    border-radius: 12px;
+    box-shadow: 0 14px 38px rgba(31, 19, 19, .08);
+}
+
+.service-price-box small,
+.service-price-box em {
+    display: block;
+    color: var(--detail-muted);
+    font: 800 10px/1.4 "Raleway", sans-serif;
+    text-transform: uppercase;
+}
+
+.service-price-box strong {
+    display: block;
+    margin: 3px 0;
+    color: var(--detail-ink);
+    font: 900 clamp(28px, 4vw, 40px)/1 "Raleway", sans-serif;
+}
+
+.service-price-box a,
+.service-cta {
+    min-height: 48px;
+    padding: 0 20px;
+    display: inline-flex;
+    gap: 8px;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font: 800 12px/1.2 "Raleway", sans-serif;
+    text-align: center;
+    background: var(--detail-red);
+    border: 1px solid var(--detail-red);
+    border-radius: 8px;
+}
+
+.service-price-box a:hover,
+.service-cta:hover {
+    color: var(--detail-red);
+    background: #fff;
+}
+
+.service-hero__visual {
+    position: relative;
+}
+
+.service-hero__visual img {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    display: block;
+    object-fit: cover;
+    border-radius: 18px;
+    box-shadow: 0 26px 65px rgba(30, 12, 14, .22);
+}
+
+.service-hero__visual figcaption {
+    position: absolute;
+    right: 18px;
+    bottom: 18px;
+    left: 18px;
+    padding: 12px 15px;
+    color: rgba(255, 255, 255, .85);
+    font: 700 11px/1.45 "Raleway", sans-serif;
+    background: rgba(8, 5, 5, .76);
+    border: 1px solid rgba(255, 255, 255, .16);
+    border-radius: 9px;
+    backdrop-filter: blur(8px);
+}
+
+.service-section {
+    padding: 82px 0;
+    background: #fff;
+}
+
+.service-section--soft {
+    background: var(--detail-paper);
+}
+
+.service-section--dark {
+    color: #fff;
+    background: var(--detail-ink);
+}
+
+.service-heading {
+    max-width: 720px;
+    margin-bottom: 36px;
+}
+
+.service-heading h2 {
+    margin: 0 0 12px;
+    color: var(--detail-ink);
+    font-size: clamp(31px, 4vw, 46px);
+    line-height: 1.08;
+    letter-spacing: -.035em;
+}
+
+.service-heading p {
+    margin: 0;
+    color: var(--detail-muted);
+    font: 500 16px/1.7 "Raleway", sans-serif;
+}
+
+.service-section--dark .service-heading h2 {
+    color: #fff;
+}
+
+.service-section--dark .service-heading p {
+    color: rgba(255, 255, 255, .68);
+}
+
+.service-content-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(300px, .8fr);
+    gap: 26px;
+}
+
+.service-panel {
+    padding: 30px;
+    background: #fff;
+    border: 1px solid var(--detail-line);
+    border-radius: 14px;
+    box-shadow: 0 10px 32px rgba(31, 19, 19, .05);
+}
+
+.service-panel h3 {
+    margin: 0 0 16px;
+    color: var(--detail-ink);
+    font-size: 23px;
+}
+
+.service-panel > p {
+    color: var(--detail-muted);
+    font: 500 14px/1.7 "Raleway", sans-serif;
+}
+
+.service-checklist,
+.service-requirements {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.service-checklist li,
+.service-requirements li {
+    padding: 11px 0;
+    display: flex;
+    gap: 11px;
+    color: #4f4a4a;
+    font: 600 14px/1.5 "Raleway", sans-serif;
+    border-bottom: 1px solid #eee9e8;
+}
+
+.service-checklist li:last-child,
+.service-requirements li:last-child {
+    border-bottom: 0;
+}
+
+.service-checklist i {
+    color: var(--detail-green);
+    font-size: 20px;
+}
+
+.service-requirements i {
+    color: var(--detail-red);
+    font-size: 19px;
+}
+
+.service-note {
+    margin-top: 20px;
+    padding: 16px;
+    color: #5b5151;
+    font: 600 12px/1.6 "Raleway", sans-serif;
+    background: var(--detail-red-soft);
+    border-radius: 9px;
+}
+
+.service-process {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.service-step {
+    padding: 26px;
+    background: #252525;
+    border: 1px solid rgba(255, 255, 255, .1);
+    border-radius: 13px;
+}
+
+.service-step b {
+    width: 42px;
+    height: 42px;
+    margin-bottom: 20px;
+    display: grid;
+    place-items: center;
+    color: #fff;
+    font: 900 15px/1 "Raleway", sans-serif;
+    background: var(--detail-red);
+    border-radius: 50%;
+}
+
+.service-step h3 {
+    margin: 0 0 9px;
+    color: #fff;
+    font-size: 18px;
+}
+
+.service-step p {
+    margin: 0;
+    color: rgba(255, 255, 255, .63);
+    font: 500 13px/1.65 "Raleway", sans-serif;
+}
+
+.service-faq {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.service-faq details {
+    padding: 20px 22px;
+    background: #fff;
+    border: 1px solid var(--detail-line);
+    border-radius: 11px;
+}
+
+.service-faq summary {
+    color: var(--detail-ink);
+    font: 800 14px/1.45 "Raleway", sans-serif;
+    cursor: pointer;
+}
+
+.service-faq p {
+    margin: 14px 0 0;
+    color: var(--detail-muted);
+    font: 500 13px/1.7 "Raleway", sans-serif;
+}
+
+.service-enquiry-grid {
+    display: grid;
+    grid-template-columns: minmax(0, .8fr) minmax(460px, 1.2fr);
+    gap: 46px;
+    align-items: start;
+}
+
+.service-enquiry-copy h2 {
+    margin: 0 0 16px;
+    color: var(--detail-ink);
+    font-size: clamp(34px, 5vw, 50px);
+    line-height: 1.06;
+}
+
+.service-enquiry-copy p {
+    color: var(--detail-muted);
+    font: 500 15px/1.75 "Raleway", sans-serif;
+}
+
+.service-enquiry-copy ul {
+    margin: 24px 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.service-enquiry-copy li {
+    margin-bottom: 12px;
+    display: flex;
+    gap: 10px;
+    color: #4e4949;
+    font: 700 13px/1.5 "Raleway", sans-serif;
+}
+
+.service-enquiry-copy li i {
+    color: var(--detail-green);
+    font-size: 19px;
+}
+
+.service-enquiry-form {
+    padding: 30px;
+    background: #fff;
+    border: 1px solid var(--detail-line);
+    border-radius: 15px;
+    box-shadow: 0 18px 50px rgba(31, 19, 19, .09);
+}
+
+.service-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+}
+
+.service-field--wide {
+    grid-column: 1 / -1;
+}
+
+.service-field label {
+    margin-bottom: 7px;
+    display: block;
+    color: #474242;
+    font: 800 11px/1.3 "Raleway", sans-serif;
+}
+
+.service-field input,
+.service-field select,
+.service-field textarea {
+    width: 100%;
+    min-height: 47px;
+    padding: 11px 13px;
+    color: var(--detail-ink);
+    font: 500 13px/1.45 "Raleway", sans-serif;
+    background: #fbfafa;
+    border: 1px solid #d8d1cf;
+    border-radius: 8px;
+}
+
+.service-field textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+.service-field input:focus,
+.service-field select:focus,
+.service-field textarea:focus {
+    outline: 2px solid rgba(153, 0, 0, .16);
+    border-color: var(--detail-red);
+}
+
+.service-enquiry-form button {
+    width: 100%;
+    min-height: 52px;
+    margin-top: 18px;
+    color: #fff;
+    font: 800 13px/1.2 "Raleway", sans-serif;
+    background: var(--detail-green);
+    border: 1px solid var(--detail-green);
+    border-radius: 9px;
+    cursor: pointer;
+}
+
+.service-enquiry-form button:hover {
+    color: var(--detail-green);
+    background: #fff;
+}
+
+.service-form-note {
+    margin: 12px 0 0;
+    color: var(--detail-muted);
+    font: 600 10px/1.55 "Raleway", sans-serif;
+    text-align: center;
+}
+
+.related-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.related-card {
+    overflow: hidden;
+    background: #fff;
+    border: 1px solid var(--detail-line);
+    border-radius: 13px;
+    transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.related-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 18px 42px rgba(31, 19, 19, .1);
+}
+
+.related-card img {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    display: block;
+    object-fit: cover;
+}
+
+.related-card__body {
+    padding: 20px;
+}
+
+.related-card__body small {
+    color: var(--detail-red);
+    font: 800 10px/1.4 "Raleway", sans-serif;
+    letter-spacing: .06em;
+}
+
+.related-card__body h3 {
+    margin: 7px 0 8px;
+    color: var(--detail-ink);
+    font-size: 19px;
+}
+
+.related-card__body p {
+    margin: 0;
+    color: var(--detail-muted);
+    font: 700 12px/1.5 "Raleway", sans-serif;
+}
+
+.service-back-row {
+    margin-top: 30px;
+    text-align: center;
+}
+
+.service-back-row a {
+    color: var(--detail-red);
+    font: 800 13px/1.5 "Raleway", sans-serif;
+}
+
+@media (max-width: 980px) {
+    .service-hero__grid,
+    .service-enquiry-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .service-hero__visual {
+        order: -1;
+    }
+
+    .service-process {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 700px) {
+    .service-shell {
+        width: min(100% - 28px, 1160px);
+    }
+
+    .service-breadcrumbs {
+        padding-top: 100px;
+    }
+
+    .service-hero {
+        padding-bottom: 55px;
+    }
+
+    .service-hero__grid {
+        gap: 30px;
+    }
+
+    .service-price-box {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .service-content-grid,
+    .service-faq,
+    .related-grid,
+    .service-form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .service-field--wide {
+        grid-column: auto;
+    }
+
+    .service-process {
+        grid-template-columns: 1fr;
+    }
+
+    .service-panel,
+    .service-enquiry-form {
+        padding: 22px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .related-card {
+        transition: none;
+    }
+}
+/* Detailed pricing expansion — September 2026 */
+.service-detail-cards { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:24px; }
+.service-detail-cards--three { grid-template-columns:repeat(3,minmax(0,1fr)); }
+.service-panel--accent { border-top:4px solid var(--detail-red); }
+.service-scope-list { margin:0 0 30px; padding:0; list-style:none; counter-reset:scope; display:grid; gap:12px; }
+.service-scope-list li { counter-increment:scope; display:grid; grid-template-columns:minmax(190px,.35fr) minmax(0,.65fr); gap:26px; padding:22px 24px; background:#fff; border:1px solid var(--detail-line); border-radius:12px; }
+.service-scope-list li strong { color:var(--detail-ink); font-size:16px; line-height:1.45; }
+.service-scope-list li strong::before { content:counter(scope,decimal-leading-zero) ". "; color:var(--detail-red); }
+.service-scope-list li span { color:var(--detail-muted); font:500 13px/1.7 "Raleway",sans-serif; }
+.service-mini-panel { padding:24px; background:#fff; border:1px solid var(--detail-line); border-radius:12px; }
+.service-mini-panel h3 { margin:0 0 10px; color:var(--detail-ink); font-size:18px; }
+.service-mini-panel p { margin:0; color:var(--detail-muted); font:500 13px/1.7 "Raleway",sans-serif; }
+.service-milestones { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:16px; }
+.service-milestones article { padding:25px; background:#fff; border:1px solid var(--detail-line); border-radius:12px; box-shadow:0 8px 25px rgba(31,19,19,.04); }
+.service-milestones b { display:inline-grid; place-items:center; width:42px; height:42px; margin-bottom:16px; color:#fff; background:var(--detail-red); border-radius:50%; }
+.service-milestones h3 { font-size:17px; margin:0 0 8px; }
+.service-milestones p,.service-timeline-note { color:var(--detail-muted); font:500 13px/1.7 "Raleway",sans-serif; }
+.service-timeline-note { margin:20px 0 0; padding:16px 18px; background:var(--detail-red-soft); border-radius:10px; }
+
+.flagship-package-page .service-breadcrumbs { padding-top:122px; }
+.package-hero { padding:28px 0 82px; background:linear-gradient(135deg,#fff 0%,#f7f2f2 100%); }
+.package-hero__grid { display:grid; grid-template-columns:minmax(0,1.45fr) minmax(320px,.55fr); gap:46px; align-items:center; }
+.package-hero h1 { margin:0 0 18px; color:#171717; font-size:clamp(48px,7vw,82px); line-height:.98; letter-spacing:-.055em; }
+.package-hero__lead { max-width:760px; color:var(--detail-muted); font:500 18px/1.75 "Raleway",sans-serif; }
+.package-price { margin:28px 0 22px; padding:22px 24px; max-width:620px; background:#fff; border:1px solid #dfd1d1; border-left:6px solid var(--detail-red); border-radius:14px; box-shadow:0 15px 40px rgba(31,19,19,.08); }
+.package-price small,.package-price span { display:block; color:#766f6f; font:800 11px/1.5 "Raleway",sans-serif; text-transform:uppercase; letter-spacing:.06em; }
+.package-price strong { display:block; margin:4px 0 5px; color:#171717; font:900 clamp(36px,5vw,54px)/1 "Raleway",sans-serif; }
+.package-hero__actions { display:flex; flex-wrap:wrap; gap:10px; }
+.package-hero__actions a { min-height:50px; padding:0 20px; display:inline-flex; gap:8px; align-items:center; justify-content:center; color:#fff; background:var(--detail-red); border:1px solid var(--detail-red); border-radius:9px; font-weight:800; }
+.package-hero__actions a.is-secondary { color:#222; background:#fff; border-color:#d9d0d0; }
+.package-hero__summary { padding:30px; background:#171717; color:#fff; border-radius:18px; box-shadow:0 24px 55px rgba(0,0,0,.18); }
+.package-hero__summary span { color:#e5b9b9; font:900 11px/1 "Raleway",sans-serif; text-transform:uppercase; letter-spacing:.09em; }
+.package-hero__summary p { margin:14px 0 24px; color:#ddd; font:500 14px/1.75 "Raleway",sans-serif; }
+.package-hero__summary strong { display:block; font-size:24px; }
+.package-hero__summary small { display:block; margin-top:12px; color:#aaa; line-height:1.6; }
+.flagship-package-page--gold .package-price { border-left-color:#9c7200; }
+.flagship-package-page--platinum .package-price { border-left-color:#282b31; }
+.package-inclusion-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; }
+.package-inclusion { display:flex; gap:15px; padding:24px; background:#fff; border:1px solid var(--detail-line); border-radius:13px; box-shadow:0 8px 28px rgba(31,19,19,.04); }
+.package-inclusion > i { flex:0 0 auto; color:var(--detail-green); font-size:25px; }
+.package-inclusion h3 { margin:0 0 8px; font-size:18px; }
+.package-inclusion p { color:var(--detail-muted); font:500 13px/1.7 "Raleway",sans-serif; }
+.package-inclusion a,.package-inclusion span { color:var(--detail-red); font:800 11px/1.4 "Raleway",sans-serif; text-transform:uppercase; letter-spacing:.04em; }
+.package-detail-list { display:grid; gap:14px; }
+.package-detail-row { padding:27px 30px; background:#fff; border:1px solid var(--detail-line); border-radius:13px; }
+.package-detail-row h3 { margin:0 0 10px; font-size:21px; }
+.package-detail-row p { margin:7px 0 0; color:var(--detail-muted); font:500 13px/1.75 "Raleway",sans-serif; }
+.package-process-grid { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:14px; }
+.package-process-grid article { padding:23px; background:#252525; border:1px solid rgba(255,255,255,.1); border-radius:12px; }
+.package-process-grid b { width:38px; height:38px; display:grid; place-items:center; margin-bottom:15px; background:var(--detail-red); color:#fff; border-radius:50%; }
+.package-process-grid h3 { color:#fff; font-size:17px; }
+.package-process-grid p { color:#aaa; font:500 12px/1.65 "Raleway",sans-serif; }
+.package-exclusions i { color:#a40000; }
+.package-milestone-list { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:16px; }
+.package-milestone-list article { padding:24px; background:#fff; border:1px solid var(--detail-line); border-radius:12px; }
+.package-milestone-list span { color:var(--detail-red); font:900 10px/1 "Raleway",sans-serif; text-transform:uppercase; letter-spacing:.08em; }
+.package-milestone-list h3 { margin:10px 0 8px; font-size:18px; }
+.package-milestone-list p { margin:0; color:var(--detail-muted); font:500 13px/1.7 "Raleway",sans-serif; }
+.package-enquiry-card { align-self:start; padding:30px; background:#171717; color:#fff; border-radius:15px; }
+.package-enquiry-card span { display:block; color:#d5b0b0; font:900 11px/1 "Raleway",sans-serif; text-transform:uppercase; }
+.package-enquiry-card strong { display:block; margin:12px 0 4px; font-size:42px; line-height:1; }
+.package-enquiry-card b { display:block; color:#ddd; }
+.package-enquiry-card p { margin:20px 0; color:#aaa; font-size:13px; line-height:1.7; }
+.package-enquiry-card a { display:inline-block; color:#fff; font-weight:800; text-decoration:underline; }
+@media (max-width:1000px){.service-milestones{grid-template-columns:repeat(2,minmax(0,1fr));}.service-detail-cards--three{grid-template-columns:1fr}.package-hero__grid{grid-template-columns:1fr}.package-process-grid{grid-template-columns:repeat(2,minmax(0,1fr));}.package-milestone-list{grid-template-columns:repeat(2,minmax(0,1fr));}}
+@media (max-width:720px){.service-detail-cards,.package-inclusion-grid{grid-template-columns:1fr}.service-scope-list li{grid-template-columns:1fr;gap:8px}.service-milestones,.package-process-grid,.package-milestone-list{grid-template-columns:1fr}.package-hero{padding-bottom:55px}.package-hero h1{font-size:48px}.package-price{padding:18px}.package-hero__actions a{width:100%}}

@@ -1,0 +1,8 @@
+(function(){
+ const products=window.EYIYCE_ORAIMO_PRODUCTS||[]; const grid=document.querySelector('[data-shop-grid]'); if(!grid)return;
+ const search=document.querySelector('[data-shop-search]'),filter=document.querySelector('[data-shop-filter]');
+ const money=n=>new Intl.NumberFormat('en-US').format(n)+' CFA';
+ const cats=[...new Set(products.map(p=>p.category))].sort();cats.forEach(c=>{const o=document.createElement('option');o.value=c;o.textContent=c;filter?.appendChild(o)});
+ function render(){const q=(search?.value||'').trim().toLowerCase(),c=filter?.value||'';const rows=products.filter(p=>(!c||p.category===c)&&(!q||`${p.name} ${p.model} ${p.category} ${p.features.join(' ')}`.toLowerCase().includes(q)));grid.innerHTML=rows.length?rows.map(p=>`<article class="shop-card"><div class="shop-card-media"><img src="${p.image}" alt="${p.name}" loading="lazy" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='img/eyiycestudioslogo.png';"></div><div class="shop-card-body"><span class="shop-chip">${p.category}</span><h3>${p.name}</h3><ul class="shop-features"><li>${p.features[0]}</li><li>${p.features[1]}</li></ul><div class="shop-price-label">Price</div><div class="shop-price">${money(p.sellingPrice)}</div><div class="shop-card-actions"><a class="shop-view" href="shop-products/${p.slug}.html">Full details</a><button type="button" class="shop-order" data-cart-add="${p.id}">Add to cart</button></div></div></article>`).join(''):'<div class="shop-empty"><strong>No product matches your search.</strong><br>Try another product name or category.</div>'}
+ search?.addEventListener('input',render);filter?.addEventListener('change',render);render();
+})();
