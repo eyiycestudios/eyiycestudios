@@ -39,28 +39,65 @@
             </nav>
         </header>
   <main id="main-content">
-    <div class="event-hero">
+    <section class="event-hero event-feature" data-events-slider aria-label="Discover Eyiyce Studios Events">
       <div class="container">
-        <h1>Business events in Cameroon</h1>
-        <p>Find events worth attending and read what came out of recent gatherings for founders, SMEs, and business leaders.</p>
-        <nav class="event-jump" aria-label="On this page">
-          <a class="btn" href="#upcoming">Upcoming events</a>
-          <a class="event-jump-link" href="#recaps">Recent recaps</a>
-        </nav>
+        <div class="event-feature-frame">
+          <div class="event-feature-slide event-feature-intro" data-event-slide>
+            <div class="event-feature-copy">
+              <span class="event-feature-kicker">EYIYCE STUDIOS / EVENTS</span>
+              <h1>Business events in Cameroon</h1>
+              <p>Discover markets, meetups and conferences worth attending. Read previews before you go and catch up on what mattered after.</p>
+              <nav class="event-jump" aria-label="On this page">
+                <a class="event-feature-link" href="#upcoming">Explore upcoming events <span aria-hidden="true">&rarr;</span></a>
+                <a class="event-feature-secondary" href="#recaps">Read recent recaps</a>
+              </nav>
+            </div>
+            <div class="event-feature-art" aria-hidden="true"><span>01</span><span>THE<br>EVENTS<br>EDIT<span class="event-feature-period">.</span></span><span>CAMEROON &middot; ONLINE</span></div>
+          </div>
+          <div class="event-feature-slide" data-event-slide>
+            <div class="event-feature-copy">
+              <span class="event-feature-kicker">MARKET / BONANJO, DOUALA</span>
+              <h2>African Christmas Market 2026</h2>
+              <p>10&ndash;13 December 2026. Four days of crafts, fashion and food from local makers.</p>
+              <a class="event-feature-link" href="event-african-christmas-market-douala-2026.html">Read the Christmas Market preview <span aria-hidden="true">&rarr;</span></a>
+            </div>
+            <figure class="event-feature-photo">
+              <img src="img/events/bonanjo-douala.jpg" width="1280" height="719" loading="lazy" decoding="async" alt="A view across Bonanjo in Douala">
+              <figcaption>Bonanjo, Douala. <a href="https://commons.wikimedia.org/wiki/File:Bonanjo_douala.jpg">Minette Lontsie</a> / <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Resized and cropped to fit.</figcaption>
+            </figure>
+          </div>
+          <div class="event-feature-slide" data-event-slide>
+            <div class="event-feature-copy">
+              <span class="event-feature-kicker">TECHNOLOGY / FREE ONLINE EVENT</span>
+              <h2>BizTech Conf 2026</h2>
+              <p>17&ndash;18 December 2026. See how small teams can use AI in everyday business workflows.</p>
+              <a class="event-feature-link" href="event-biztech-conf-online-2026.html">Read the BizTech preview <span aria-hidden="true">&rarr;</span></a>
+            </div>
+            <figure class="event-feature-photo">
+              <img src="img/events/laptop-at-a-desk.jpg" width="1280" height="944" loading="lazy" decoding="async" alt="A laptop on a work desk">
+              <figcaption>Illustrative photo. <a href="https://commons.wikimedia.org/wiki/File:Laptop_on_a_desk.jpg">Radek Grzybowski</a> / <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a>. Resized and cropped to fit.</figcaption>
+            </figure>
+          </div>
+          <div class="event-feature-controls" data-slider-controls hidden>
+            <button type="button" data-slider-prev aria-label="Previous featured slide"><span aria-hidden="true">&larr;</span></button>
+            <span class="event-feature-counter" data-slider-status role="status">1 / 3</span>
+            <button type="button" data-slider-next aria-label="Next featured slide"><span aria-hidden="true">&rarr;</span></button>
+          </div>
+        </div>
       </div>
-    </div>
+    </section>
     <div class="container event-directory">
       <section class="event-section" id="upcoming" aria-labelledby="upcoming-heading">
         <h2 id="upcoming-heading">Upcoming events</h2>
         <div class="event-grid" id="upcoming-entries">
           <!-- EVENTS:UPCOMING -->
-          <article class="event-card" data-event-date="2026-12-10" data-event-id="african-christmas-market-douala-2026">
+          <article class="event-card" data-event-date="2026-12-10" data-event-end="2026-12-13" data-event-id="african-christmas-market-douala-2026">
             <p class="event-meta"><time datetime="2026-12-10">10 December 2026</time> to 13 December · Douala, Cameroon</p>
             <h3><a href="event-african-christmas-market-douala-2026.html">African Christmas Market 2026</a></h3>
             <p>Meet makers and shop for crafts, fashion and food at a four-day market in Bonanjo.</p>
             <a class="event-article-link" href="event-african-christmas-market-douala-2026.html" aria-label="Read the African Christmas Market 2026 preview">Read the preview <span aria-hidden="true">→</span></a>
           </article>
-<article class="event-card" data-event-date="2026-12-17" data-event-id="biztech-conf-online-2026">
+<article class="event-card" data-event-date="2026-12-17" data-event-end="2026-12-18" data-event-id="biztech-conf-online-2026">
             <p class="event-meta"><time datetime="2026-12-17">17 December 2026</time> to 18 December · Online</p>
             <h3><a href="event-biztech-conf-online-2026.html">BizTech Conf 2026</a></h3>
             <p>A free online conference with sessions on AI workflows, sales and human oversight.</p>
@@ -137,5 +174,6 @@
     document.getElementById("previous-previews").hidden = !previous.children.length;
     document.getElementById("upcoming-empty").hidden = !!upcoming.children.length;
   </script>
+  <script src="js/events-slider.js"></script>
 </body>
 </html>
