@@ -22,3 +22,9 @@ main{min-width:0}.topbar{display:flex;justify-content:space-between;align-items:
 .access-hint {font-size:.88rem;color:#425565;margin:-5px 0 16px;}
 .access .btn.primary {width:100%;margin-top:4px;}
 .access .error {margin:10px 0 0;}
+
+@media print {
+ .side,.topbar,.hero,.print-controls { display:none!important; }
+ .frame,.wrap { display:block!important;width:100%!important; }
+ .panel,.metric { box-shadow:none!important;break-inside:avoid; }
+}

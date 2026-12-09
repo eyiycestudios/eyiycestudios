@@ -3,6 +3,8 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { config, createEditorialHandler, parseOrganizerHosts } from '../netlify/functions/studio-editorial.mjs';
 
+import { validateDraft as validateCliDraft } from '../scripts/event-editorial.mjs';
+
 const day='2026-12-09';
 const id='f1198b1c-238d-48a1-8ce2-cebdc0411b0f';
 const secret='test-only-research-bearer-0000000000000000000';
@@ -29,6 +31,12 @@ function fixture(options={}){
    return {outcome:'saved',id};
   },
   list:async options=>{calls.push(['list',options]);return record?[{id,status:record.status,version:record.version,draft:record.draft}]:[];},
+  exportQueued:async ({id:requestedId,expectedVersion})=>{
+   calls.push(['export',requestedId,expectedVersion]);
+   if(!record || requestedId!==record.id)return {outcome:'missing'};
+   if(record.status!=='queued_for_publish'||expectedVersion!==record.version)return {outcome:'conflict'};
+   return {outcome:'ready',id:record.id,version:record.version,fingerprint:record.fingerprint,draft:record.draft};
+  },
   transition:async input=>{
    calls.push(['transition',input]);
    if(!record || input.id!==record.id) return {outcome:'missing'};
@@ -138,4 +146,48 @@ test('SQL persists draft review, no direct public grants and atomic checked tran
  assert.match(sql,/FOR UPDATE/);
  assert.match(sql,/REVOKE ALL ON FUNCTION studio_editorial\.transition_draft[^;]+FROM PUBLIC/);
  assert.doesNotMatch(sql,/'published'/);
+});
+
+
+test('publisher export is a private attachment of the exact queued draft usable by the staging CLI',async()=>{
+ const {handler,calls}=fixture();
+ const list=(version=3,role='publisher',suffix='')=>req(undefined,{role,query:'?export='+id+'&version='+version+suffix});
+ await handler(req({action:'ingest',draft},{bearer:secret}));
+ assert.equal((await handler(list(1,'publisher'))).status,409);
+ assert.equal((await handler(list(1,'editor'))).status,403);
+ assert.equal((await handler(req(undefined,{query:'?export='+id+'&version=1',bearer:secret}))).status,403);
+ assert.equal((await handler(req({action:'approve',id,expectedVersion:1},{role:'editor'}))).status,200);
+ assert.equal((await handler(list(2))).status,409);
+ assert.equal((await handler(req({action:'queue_publish',id,expectedVersion:2},{role:'publisher'}))).status,200);
+ assert.equal((await handler(list(2))).status,409);
+ assert.equal((await handler(list(3,'publisher','&limit=5'))).status,422);
+ assert.equal((await handler(list(3,'publisher','&version=3'))).status,422);
+ const report=await handler(list());
+ assert.equal(report.status,200);
+ assert.equal(report.headers.get('cache-control'),'no-store');
+ assert.equal(report.headers.get('content-disposition'),'attachment; filename="eyiyce-event-douala-workshop-market-2026-v3.json"');
+ const body=await report.json();
+ assert.equal(body.headline,draft.headline);
+ assert.equal(body.images[0].title,'File:Bonanjo douala.jpg');
+ assert.equal(body.images[0].alt,draft.images[0].alt);
+ assert.deepEqual(body._studioApproval.photos[0],draft.images[0]);
+ assert.equal(body._studioApproval.draftId,id);
+ assert.equal(body._studioApproval.version,3);
+ assert.equal(body._studioApproval.target,'test-only');
+ assert.match(body._studioApproval.draftSha256,/^[a-f0-9]{64}$/);
+ assert.ok(!('status' in body));
+ assert.ok(!('actor' in body._studioApproval));
+ assert.equal(validateCliDraft(body,{today:day,trusted:new Set(['mboapass.com'])}).slug,draft.slug);
+ assert.ok(calls.some(([name,key,version])=>name==='export'&&key===id&&version===3));
+ assert.equal((await handler(req({action:'reject',id,expectedVersion:3},{role:'editor'}))).status,200);
+ assert.equal((await handler(list(3))).status,409);
+});
+
+test('export SQL requires one fresh exact queued version without public grants',async()=>{
+ const sql=await readFile(new URL('../migrations/010_studio_desk_editorial_export.sql',import.meta.url),'utf8');
+ assert.match(sql,/status\s*<>\s*'queued_for_publish'/i);
+ assert.match(sql,/version\s*<>\s*p_version/i);
+ assert.match(sql,/approved_at is null/i);
+ assert.match(sql,/older\.checked_date|item\.checked_date/);
+ assert.match(sql,/REVOKE ALL ON FUNCTION studio_editorial\.export_queued_draft[^;]+FROM PUBLIC/);
 });

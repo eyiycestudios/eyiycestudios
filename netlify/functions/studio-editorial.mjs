@@ -153,6 +153,23 @@ function reviewList(url){
  if(before!==null&&!UUID.test(before))invalid();
  return {status,limit:Number(size),before:before?.toLowerCase()??null};
 }
+function exactExportQuery(url){
+ for(const key of url.searchParams.keys())if(!['export','version'].includes(key)||url.searchParams.getAll(key).length!==1)invalid();
+ const id=url.searchParams.get('export');
+ const version=url.searchParams.get('version');
+ if(id===null||!UUID.test(id)||version===null||!/^(?:[1-9]\d{0,5}|1000000|1000001)$/.test(version))invalid();
+ return {id:id.toLowerCase(),expectedVersion:Number(version)};
+}
+function toCliDownload(draft,id,version,fingerprint){
+ return {
+  ...draft,
+  images:draft.images.map(image=>({
+   title:decodeURIComponent(new URL(image.sourceUrl).pathname.slice('/wiki/'.length)).replace(/_/g,' '),
+   alt:image.alt,caption:image.caption,
+  })),
+  _studioApproval:{target:'test-only',draftId:id,version,draftSha256:fingerprint,photos:draft.images},
+ };
+}
 export function createEditorialHandler({store,authorize,ingestSecret,trustedHosts,today=doualaToday,reportError=()=>{}}){
  async function principal(request,cap,context){
   if(typeof authorize!=='function')return null;
@@ -166,6 +183,22 @@ export function createEditorialHandler({store,authorize,ingestSecret,trustedHost
   if(origin&&origin!==url.origin)return problem(403,'not_authorized');
   try{
    if(request.method==='GET'){
+    if(url.searchParams.has('export')||url.searchParams.has('version')){
+     if(!await principal(request,'editorial:queue',context))return problem(403,'not_authorized');
+     const input=exactExportQuery(url);
+     if(!(trustedHosts instanceof Set)||!trustedHosts.size)return problem(503,'editorial_export_unavailable');
+     const item=await store.exportQueued(input);
+     if(item?.outcome==='missing')return problem(404,'not_found');
+     if(item?.outcome==='stale')return problem(409,'organizer_evidence_stale');
+     if(item?.outcome==='conflict')return problem(409,'review_state_changed');
+     if(item?.outcome!=='ready'||item.id!==input.id||item.version!==input.expectedVersion)throw new Error('Unexpected editorial export outcome');
+     const draft=validateDraft(item.draft,trustedHosts,today());
+     const fingerprint=hash(JSON.stringify(draft));
+     if(item.fingerprint!==fingerprint)throw new Error('The editorial snapshot changed');
+     return response(200,toCliDownload(draft,item.id,item.version,fingerprint),{
+      'content-disposition':'attachment; filename="eyiyce-event-'+draft.slug+'-v'+item.version+'.json"',
+     });
+    }
     if(!await principal(request,'editorial:read',context))return problem(403,'not_authorized');
     const filter=reviewList(url);
     const rows=await store.list(filter);
@@ -217,6 +250,10 @@ export function createNeonEditorialStore(query){
   },
   async list({status,limit,before}){
    const rows=await query('SELECT studio_editorial.list_drafts($1::text,$2::integer,$3::uuid) AS result',[status,limit,before]);
+   return rows[0]?.result;
+  },
+  async exportQueued({id,expectedVersion}){
+   const rows=await query('SELECT studio_editorial.export_queued_draft($1::uuid,$2::integer) AS result',[id,expectedVersion]);
    return rows[0]?.result;
   },
   async transition({action,id,expectedVersion,actorId,reason}){

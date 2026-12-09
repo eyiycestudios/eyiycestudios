@@ -68,9 +68,13 @@ const modules=[
  ['Overview','◉',()=>true,overview],
  ['Projects','▣',()=>is('project-manager'),projects],
  ['Print Network','◇',()=>is('print-reviewer','publisher'),printers],
+ ['Affiliate research','LINK',()=>is('affiliate-reviewer'),affiliate],
  ['Events & articles','✎',()=>is('events-editor','publisher'),editorial],
+ ['Accounts archive','CSV',()=>is('accounts-viewer'),accounts],
  ['Sales & expenses','₣',()=>is('sales-manager','bookkeeper'),finance],
  ['Analytics','◔',()=>is('analyst'),analytics],
+ ['Investor summary','PDF',()=>is(),investor],
+ ['Review requests','★',()=>is('sales-manager'),reviews],
  ['Team access','◎',()=>is(),team],
  ['Staff audit','☷',()=>is(),audit]
 ];
@@ -201,7 +205,14 @@ async function editorial(){
   for(const s of a.sections||[]) add(body,mk('h3',s.heading||s.title||''),mk('p',s.body||s.text||'','record'));
   if(x.status==='draft'&&is('events-editor'))body.append(action('Approve draft',()=>api(path,{action:'approve',id:x.id,expectedVersion:x.version})));
   if(x.status==='approved'&&is('publisher'))body.append(action('Queue for publishing',()=>api(path,{action:'queue_publish',id:x.id,expectedVersion:x.version})));
-  if(x.status==='queued_for_publish')body.append(msg('Queued for deployment. Not marked as published.'));
+    if(x.status==='queued_for_publish'){
+   body.append(msg('Queued for deployment. Not marked as published.'));
+   if(is('publisher')){
+    const download=mk('a','Download approved staging file','btn plain-link');
+    download.href=path+'?export='+encodeURIComponent(x.id)+'&version='+encodeURIComponent(x.version);
+    body.append(download);
+   }
+  }
   return row(a.title||'Untitled',[x.status,date(x.updatedAt)].join(' · '),body)
  })));
 }
@@ -239,12 +250,63 @@ function ledgerAction(path,x,act,label,type,name){
  });
  return form;
 }
-async function analytics(){
- const range=tabs(['1','7','30'],String(span),v=>{span=Number(v);draw(active)});
- const {pageViews,visits,start,end}=await api('analytics?days='+span);
- return section('Cloudflare Web Analytics','Showing data from '+date(start)+' to '+date(end)+'.',range,
- add(mk('div',null,'metrics pad'),...[[visits,'Visits'],[pageViews,'Page views']].map(([value,title])=>add(mk('div',null,'metric'),mk('label',title),mk('b',value)))));
+async function affiliate(){
+ const area=mk('div');
+ const {renderAffiliateDesk}=await import('/admin/affiliate-module.js');
+ await renderAffiliateDesk(area);
+ return area;
 }
+async function accounts(){
+ const {render}=await import('/admin/accounts-module.js');
+ return await render();
+}
+async function analytics(){
+ const currentSpan=span;
+ const range=tabs(['1','7','30'],String(currentSpan),v=>{span=Number(v);draw(active)});
+ const traffic=mk('div',null,'pad'),shop=mk('div',null,'pad');
+ const wrap=section('Site and shop activity','Aggregate traffic and checkout interest. Checkout clicks are not sales.',range,traffic,shop);
+ const {renderShopMetrics}=await import('/admin/shop-metrics-module.js');
+ await Promise.all([
+  (async()=>{try{
+   const {pageViews,visits,start,end}=await api('analytics?days='+currentSpan);
+   add(traffic,mk('h3','Cloudflare Web Analytics'),mk('p','From '+date(start)+' to '+date(end)+'.'),
+    add(mk('div',null,'metrics'),...[[visits,'Visits'],[pageViews,'Page views']].map(([v,k])=>add(mk('div',null,'metric'),mk('label',k),mk('b',v)))));
+  }catch(e){traffic.append(msg(e.message))}})(),
+  (async()=>{try{await renderShopMetrics(shop,{days:currentSpan})}catch{shop.append(msg('Shop counts are not available yet.'))}})()
+ ]);
+ return wrap;
+}
+async function investor(){
+ const {summary}=await api('/api/studio/finance?kind=all&limit=1');
+ const sales=summary?.sales, expenses=summary?.expenses;
+ if(!Number.isSafeInteger(sales?.confirmed_fcfa)||!Number.isSafeInteger(expenses?.confirmed_fcfa))throw Error('Verified ledger totals are unavailable.');
+ const cards=[[sales.confirmed_fcfa,'Confirmed receipts'],[expenses.confirmed_fcfa,'Confirmed expenses'],[sales.confirmed_fcfa-expenses.confirmed_fcfa,'Net recorded cash flow'],[sales.awaiting_fcfa,'Sales awaiting confirmation']];
+ const content=add(mk('div',null,'metrics pad'),...cards.map(([value,title])=>add(mk('div',null,'metric'),mk('label',title),mk('b',fcfa(value)))));
+ const note=mk('p','Based on recorded and manually confirmed FCFA entries. Excludes portfolio estimates, checkout clicks, voided entries and payments not entered. This is an internal management summary, not audited financial statements.','pad');
+ return section('Investor summary','Studio Desk ledger to date, as of '+date(Date.now())+'.',content,note,add(mk('div',null,'pad print-controls'),button('Print or save as PDF',()=>window.print())));
+}
+function reviews(){
+ const workspace=mk('div',null,'entry-form pad'), instructions=mk('a','Get your official Google review link','plain-link');
+ instructions.href='https://support.google.com/business/answer/16816815';instructions.target='_blank';instructions.rel='noopener noreferrer';
+ const fieldNode=field('Optional Google review link (from your Business Profile)','url','review_link',false);
+ const lang=select('Message language','language',[['en','English'],['fr','Français']]);
+ const output=mk('textarea');output.rows=5;output.readOnly=true;output.setAttribute('aria-label','Review request draft');
+ const note=mk('p',null,'error');note.setAttribute('role','status');
+ function update(){
+  const raw=fieldNode.lastChild.value.trim(),u=raw&&URL.parse(raw);
+  const ok=Boolean(u?.protocol==='https:'&&!u.username&&!u.password&&
+    ((u.hostname==='g.page'&&u.pathname.endsWith('/review'))||(u.hostname==='search.google.com'&&u.pathname==='/local/writereview')||
+     u.hostname==='maps.app.goo.gl'||(u.hostname==='www.google.com'&&u.pathname.startsWith('/maps/'))));
+  note.textContent=raw&&!ok?'Use the official Google Business Profile review link. Nothing was saved.':'';
+  const suffix=ok?' '+u.href:'';
+  output.value=lang.lastChild.value==='fr'?'Bonjour, merci d’avoir choisi Eyiyce Studios. Si vous souhaitez partager votre expérience, votre avis honnête nous aidera à nous améliorer.'+suffix:'Hi, thank you for choosing Eyiyce Studios. If you’d like to share your experience, an honest review helps us improve.'+suffix;
+ }
+ fieldNode.addEventListener('input',update);lang.addEventListener('change',update);
+ add(workspace,instructions,fieldNode,lang,output,button('Copy review request',async()=>{try{await navigator.clipboard.writeText(output.value);note.textContent='Copied. Nothing was sent.'}catch{output.select();note.textContent='Select and copy the draft.'}}),note);
+ update();
+ return section('Review requests','Ask customers after completed work regardless of how happy they were. No rewards or automatic messages.',workspace);
+}
+
 const roleChoices=['sales-manager','project-manager','print-reviewer','events-editor','affiliate-reviewer','publisher','analyst','bookkeeper','accounts-viewer'];
 async function team(){
  const {staff}=await api('team'),form=mk('form',null,'entry-form pad'),status=mk('p',null,'error');status.setAttribute('role','status');
