@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Send a private project enquiry to Eyiyce Studios for websites, brand design, digital marketing and print.">
+    <title>Start a project | Eyiyce Studios</title>
+    <link rel="canonical" href="https://eyiycestudios.com/start-a-project/">
+    <link rel="icon" href="/img/favicon.png">
+    <link rel="stylesheet" href="/css/project-enquiry.css">
+    <script defer src="/js/project-enquiry.js"></script>
+</head>
+<body class="enquiry-page">
+    <a class="enquiry-skip" href="#enquiry-main">Skip to project enquiry</a>
+    <header class="enquiry-shell enquiry-nav">
+        <a class="enquiry-brand" href="/"><img src="/img/eyiycestudioslogo.png" width="154" alt="Eyiyce Studios home"></a>
+        <a href="/contact.html">Back to Contact</a>
+    </header>
+    <main class="enquiry-shell" id="enquiry-main">
+        <header class="enquiry-hero">
+            <div>
+                <p class="enquiry-kicker">EYIYCE STUDIOS / STUDIO DESK</p>
+                <h1>Start a project</h1>
+                <p>Tell us what you’re planning. We’ll review your brief and get in touch about the next step.</p>
+            </div>
+            <p class="enquiry-tag">Websites / Branding / Marketing / Print</p>
+        </header>
+        <div class="enquiry-layout">
+            <section class="enquiry-panel" aria-label="Project enquiry">
+                <p id="enquiry-fallback" class="enquiry-alert">If the form doesn’t load, enable JavaScript or use one of the contact options on this page.</p>
+                <form id="project-enquiry-form" action="/api/studio-desk/enquiries" method="post" aria-describedby="enquiry-privacy" hidden>
+                    <div hidden><label>Leave this field blank <input type="text" name="bot_field" tabindex="-1" autocomplete="off"></label></div>
+                    <fieldset>
+                        <legend>Your project</legend>
+                        <div class="enquiry-grid">
+                            <label>What do you need?
+                                <select name="project_type" required>
+                                    <option value="">Choose a service</option>
+                                    <option value="website">Website or online shop</option>
+                                    <option value="branding">Branding or design</option>
+                                    <option value="marketing">Digital marketing</option>
+                                    <option value="print">Print</option>
+                                    <option value="other">Something else</option>
+                                </select>
+                            </label>
+                            <label>When do you want to start? <span class="enquiry-optional">(optional)</span>
+                                <select name="timeline">
+                                    <option value="">Choose a timeframe</option>
+                                    <option value="within_month">Within a month</option>
+                                    <option value="one_to_three_months">In 1–3 months</option>
+                                    <option value="three_or_more_months">In 3 months or more</option>
+                                    <option value="not_sure">Not sure yet</option>
+                                </select>
+                            </label>
+                            <label class="enquiry-wide">Estimated budget <span class="enquiry-optional">(optional)</span>
+                                <select name="budget_range">
+                                    <option value="">Choose a range</option>
+                                    <option value="under_100k">Under 100,000 FCFA</option>
+                                    <option value="100k_to_300k">100,000–300,000 FCFA</option>
+                                    <option value="300k_to_1m">300,000–1,000,000 FCFA</option>
+                                    <option value="over_1m">Over 1,000,000 FCFA</option>
+                                    <option value="not_sure">Not sure yet</option>
+                                </select>
+                            </label>
+                            <label class="enquiry-wide">Tell us about your project
+                                <textarea name="project_brief" rows="5" minlength="15" maxlength="4000" required aria-describedby="enquiry-brief-help" placeholder="What are you hoping to launch or improve?"></textarea>
+                                <span class="enquiry-help" id="enquiry-brief-help">A few sentences is enough. Don’t include passwords, payment details or other sensitive information.</span>
+                            </label>
+                        </div>
+                    </fieldset>
+                    <fieldset>
+                        <legend>Your contact details</legend>
+                        <div class="enquiry-grid">
+                            <label>Your name
+                                <input name="contact_name" autocomplete="name" maxlength="120" required>
+                            </label>
+                            <label>Your email
+                                <input type="email" name="contact_email" autocomplete="email" maxlength="254" required>
+                            </label>
+                            <label>Business name <span class="enquiry-optional">(optional)</span>
+                                <input name="business_name" autocomplete="organization" maxlength="120">
+                            </label>
+                            <label>WhatsApp <span class="enquiry-optional">(optional)</span>
+                                <input type="tel" name="contact_whatsapp" autocomplete="tel" maxlength="32" aria-describedby="enquiry-phone-help">
+                                <span class="enquiry-help" id="enquiry-phone-help">Use your nine-digit Cameroon mobile number or include the country code.</span>
+                            </label>
+                        </div>
+                        <label class="enquiry-check">
+                            <input type="checkbox" name="contact_consent" required>
+                            <span>Eyiyce Studios can contact me about this enquiry.</span>
+                        </label>
+                    </fieldset>
+                    <p class="enquiry-help" id="enquiry-privacy">Your brief and contact details are private. <a href="/privacypolicy.html">Read our privacy policy</a>.</p>
+                    <p id="enquiry-error" class="enquiry-alert" role="alert" tabindex="-1" hidden></p>
+                    <button type="submit" class="enquiry-submit">Send project enquiry <span aria-hidden="true">&rarr;</span></button>
+                    <p id="enquiry-status" class="enquiry-help" role="status"></p>
+                </form>
+                <div id="enquiry-receipt" tabindex="-1" aria-labelledby="enquiry-receipt-heading" hidden>
+                    <p class="enquiry-kicker">RECEIVED / STUDIO DESK</p>
+                    <h2 id="enquiry-receipt-heading">Your enquiry was received</h2>
+                    <p>Keep this reference in case you contact us about your brief:</p>
+                    <strong class="enquiry-reference" id="enquiry-reference"></strong>
+                    <p>Our team will review your enquiry and contact you about the next step.</p>
+                    <a href="/contact.html">Back to Contact</a>
+                </div>
+            </section>
+            <aside class="enquiry-panel enquiry-aside" aria-labelledby="enquiry-options">
+                <p class="enquiry-kicker">KEEP IN TOUCH</p>
+                <h2 id="enquiry-options">Prefer another way?</h2>
+                <p>If you’d rather talk through your idea or the form is unavailable, you can still use:</p>
+                <ul>
+                    <li><a href="https://wa.me/237696291408">Chat on WhatsApp</a></li>
+                    <li><a href="https://forms.gle/5vLBgTVcrcjBM2bi9">Existing Google Form</a></li>
+                </ul>
+                <p class="enquiry-help">Sending an enquiry doesn’t book work or require payment.</p>
+            </aside>
+        </div>
+    </main>
+</body>
+</html>

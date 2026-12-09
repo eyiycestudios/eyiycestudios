@@ -9,6 +9,7 @@
     "build": "node scripts/build-printers.mjs && node scripts/build-seo.mjs"
   },
   "dependencies": {
+    "@netlify/identity": "2.0.1",
     "@neondatabase/serverless": "^1.0.0"
   }
 }
