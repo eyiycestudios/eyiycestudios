@@ -1,0 +1,239 @@
+/* The event pages use the site's Raleway type, burgundy accents and dark navigation. */
+.event-page {
+    background: #f5f3f2;
+    color: #2f2927;
+}
+
+.event-page main {
+    padding-top: 100px;
+}
+
+.event-page a:focus-visible,
+.event-page button:focus-visible {
+    outline: 3px solid #c44b4b;
+    outline-offset: 4px;
+}
+
+.event-skip-link:focus {
+    position: fixed;
+    top: 8px;
+    left: 8px;
+    z-index: 1000;
+    padding: 10px 14px;
+    background: #fff;
+    color: #790000;
+}
+
+.event-page #nav .navbar-brand {
+    display: flex;
+    align-items: center;
+}
+
+.event-page #nav .navbar-brand img {
+    position: static;
+    width: auto;
+    max-width: 44vw;
+    height: auto;
+    margin: 0;
+}
+
+.event-hero {
+    padding: clamp(44px, 8vw, 94px) 0;
+    background: #fff;
+    border-bottom: 1px solid #ded7d4;
+}
+
+.event-hero h1 {
+    max-width: 19ch;
+    margin-bottom: 16px;
+    color: #790000;
+    font-size: clamp(2.25rem, 6vw, 4.5rem);
+    line-height: 1.05;
+    font-weight: 800;
+    overflow-wrap: anywhere;
+}
+
+.event-hero p {
+    max-width: 56ch;
+    color: #493e3c;
+    font-size: 1.125rem;
+    line-height: 1.65;
+}
+
+.event-jump,
+.event-footer .container {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 24px;
+}
+
+.event-jump {
+    margin-top: 26px;
+}
+
+.event-jump-link,
+.event-article-link,
+.event-breadcrumb a,
+.event-sources a {
+    color: #790000;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    font-weight: 700;
+}
+
+.event-directory {
+    padding-top: 44px;
+    padding-bottom: 64px;
+}
+
+.event-section {
+    scroll-margin-top: 110px;
+}
+
+.event-section + .event-section {
+    margin-top: 44px;
+}
+
+.event-section h2,
+.event-story-content h2 {
+    color: #292323;
+    font-size: clamp(1.4rem, 3vw, 1.85rem);
+    line-height: 1.25;
+}
+
+.event-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+    gap: 18px;
+}
+
+.event-card {
+    max-width: 38rem;
+    min-width: 0;
+    padding: 24px;
+    border: 1px solid #ded7d4;
+    border-left: 4px solid #990000;
+    background: #fff;
+    overflow-wrap: anywhere;
+}
+
+.event-card h3 {
+    margin: 10px 0;
+    color: #790000;
+    font-size: 1.4rem;
+    line-height: 1.2;
+}
+
+.event-card h3 a {
+    color: inherit;
+}
+
+.event-card p,
+.event-empty {
+    color: #493e3c;
+    line-height: 1.55;
+}
+
+.event-card .event-meta,
+.event-hero .event-label {
+    margin-bottom: 10px;
+    color: #790000;
+    font-size: .8125rem;
+    font-weight: 800;
+    letter-spacing: .04em;
+}
+
+.event-hero .event-label {
+    text-transform: uppercase;
+}
+
+.event-story .event-hero h1 {
+    max-width: 25ch;
+    font-size: clamp(2.125rem, 5vw, 3.8rem);
+}
+
+.event-hero .event-byline {
+    margin-bottom: 0;
+    font-size: .9375rem;
+}
+
+.event-breadcrumb {
+    margin-bottom: 24px;
+}
+
+.event-story-container {
+    padding-top: 32px;
+    padding-bottom: 56px;
+}
+
+.event-story-content {
+    max-width: 47rem;
+    padding: clamp(20px, 4vw, 40px);
+    border: 1px solid #ded7d4;
+    background: #fff;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+.event-story-content p {
+    color: #2f2927;
+    font-size: 1.0625rem;
+}
+
+.event-story-content h2 {
+    margin-top: 24px;
+}
+
+.event-facts {
+    display: grid;
+    gap: 12px 28px;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+    margin: 0 0 24px;
+    padding: 0 0 16px;
+    border-bottom: 1px solid #ded7d4;
+}
+
+.event-facts dt {
+    color: #790000;
+    font-weight: 800;
+}
+
+.event-facts dd {
+    margin-bottom: 0;
+}
+
+.event-sources {
+    margin: 28px 0;
+    padding-top: 5px;
+    border-top: 1px solid #ded7d4;
+}
+
+.event-sources ul {
+    padding-left: 1.25rem;
+}
+
+.event-sources li + li {
+    margin-top: 4px;
+}
+
+.event-footer {
+    padding: 26px 0;
+    background: #161212;
+}
+
+.event-footer a {
+    color: #fff;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+@media (max-width: 767.98px) {
+    .event-page #nav .navbar {
+        padding: 0 16px;
+    }
+
+    .event-page #nav #navbarCollapse {
+        background: #000;
+    }
+}

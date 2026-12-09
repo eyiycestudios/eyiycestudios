@@ -1,0 +1,36 @@
+#nav.studio-header { border-bottom: 1px solid #a28759; }
+.christmas-ticket {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: .65rem 1.5rem;
+    max-width: 1140px;
+    margin: 0 auto 1rem;
+    padding: 1rem 1.25rem;
+    border: 1px solid #987d4c;
+    border-radius: .45rem;
+    color: #f9f4e6;
+    background: #18372e;
+    text-align: left;
+}
+.christmas-ticket::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: radial-gradient(circle at 97% 32%, #b7965b70 0 2px, transparent 3px),
+                radial-gradient(circle at 94% 18%, #b7965b55 0 1px, transparent 2px),
+                radial-gradient(circle at 91% 58%, #b7965b50 0 2px, transparent 3px);
+}
+.christmas-ticket h2 { color: #f7dda9; margin: 0 0 .3rem; font-size: 1.1rem; }
+.christmas-ticket p { color: inherit; margin: 0; font-size: .92rem; }
+.christmas-ticket .christmas-price { color: #f7dda9; font-weight: 700; }
+.christmas-ticket .christmas-footer-link,
+.christmas-ticket .christmas-footer-link:hover { color: #f7dda9; text-decoration: underline; text-underline-offset: .17em; }
+.christmas-ticket .christmas-footer-link:focus-visible { outline: 2px solid #f7dda9; outline-offset: 3px; }
+.christmas-footer-wrap { padding: .7rem 1rem 0; }

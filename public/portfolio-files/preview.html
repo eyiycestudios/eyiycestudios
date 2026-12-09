@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio Document Preview</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            color: #24292f;
+            background: #f4f5f7;
+        }
+        .preview-shell {
+            max-width: 960px;
+            margin: 32px auto;
+            background: white;
+            border-radius: 14px;
+            box-shadow: 0 18px 40px rgba(0,0,0,0.08);
+            overflow: hidden;
+            border: 1px solid #dde0e6;
+        }
+        .preview-header {
+            padding: 24px 32px;
+            background: #1f2937;
+            color: white;
+        }
+        .preview-header h1 {
+            margin: 0 0 8px;
+            font-size: 24px;
+        }
+        .preview-header p {
+            margin: 0;
+            color: #cbd5e1;
+        }
+        .preview-body {
+            padding: 32px;
+        }
+        .preview-frame-wrapper {
+            min-height: 720px;
+            height: 72vh;
+            max-height: 900px;
+            margin-bottom: 24px;
+            border: 1px solid #dde0e6;
+            border-radius: 12px;
+            overflow: hidden;
+            background: #ffffff;
+        }
+        .preview-body iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+        .doc-card {
+            padding: 24px;
+            border: 1px dashed #cbd5e1;
+            border-radius: 12px;
+            background: #f8fafc;
+        }
+        .doc-card h2 {
+            margin-top: 0;
+            font-size: 22px;
+        }
+        .doc-card p {
+            margin-bottom: 16px;
+            line-height: 1.7;
+        }
+        .doc-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 12px;
+            border-radius: 999px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            background: #eff6ff;
+            color: #1d4ed8;
+            border: 1px solid #bfdbfe;
+        }
+        .preview-footer {
+            margin-top: 24px;
+            padding-top: 20px;
+            border-top: 1px solid #e2e8f0;
+            color: #475569;
+            font-size: 0.95rem;
+            line-height: 1.7;
+        }
+    </style>
+
+    <!-- Social sharing / Open Graph -->
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <!-- Social sharing / Open Graph -->
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <!-- Social sharing / Open Graph -->
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <!-- Social sharing / Open Graph -->
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <!-- Social sharing / Open Graph -->
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <!-- Social sharing / Open Graph -->
+    <link rel="canonical" href="https://eyiycestudios.com/portfolio-files/preview.html">
+    <meta property="og:site_name" content="Eyiyce Studios">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Portfolio Document Preview">
+    <meta property="og:description" content="Professional business, digital, creative and growth services from Eyiyce Studios.">
+    <meta property="og:url" content="https://eyiycestudios.com/portfolio-files/preview.html">
+    <meta property="og:image" content="https://eyiycestudios.com/img/social-cards/home.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Portfolio Document Preview">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Portfolio Document Preview">
+    <meta name="twitter:description" content="Professional business, digital, creative and growth services from Eyiyce Studios.">
+    <meta name="twitter:image" content="https://eyiycestudios.com/img/social-cards/home.png">
+    <meta name="twitter:image:alt" content="Portfolio Document Preview">
+
+</head>
+<body>
+    <div class="preview-shell">
+        <div class="preview-header">
+            <h1 id="docTitle">Document Preview</h1>
+            <p id="docDescription">Review this document sample online and contact us on WhatsApp for the full file or a customized version.</p>
+            <a href="../print-network/index.html" style="display:inline-block;margin-top:12px;color:#fff">Print Network</a>
+        </div>
+        <div class="preview-body">
+                <div class="preview-frame-wrapper" id="docPreviewWrapper"></div>
+            <div class="doc-card">
+                <div class="doc-badge" id="docTypeBadge">PDF Preview</div>
+                <h2 id="docName">Sample Portfolio Document</h2>
+                <p id="docText">This preview illustrates the kind of document you can expect from Eyiyce Studios. The document is displayed in a read-only preview window so clients can evaluate structure, content, and style without a direct download option.</p>
+                <p><strong>What you can do next:</strong></p>
+                <ul>
+                    <li>Read the document content directly in the preview window.</li>
+                    <li>Click WhatsApp after reviewing to request the full deliverable.</li>
+                    <li>Ask about custom formatting for Word, Excel, PowerPoint, or PDF versions.</li>
+                </ul>
+            </div>
+            <div class="preview-footer" id="previewFooter"></div>
+            <a href="../print-network/index.html" style="display:inline-block;margin-top:12px;color:#475569">Print Network</a>
+        </div>
+    </div>
+
+    <script>
+        function parseQueryString() {
+            const params = new URLSearchParams(window.location.search);
+            return {
+                category: params.get('category') || 'portfolio sample',
+                item: params.get('item') || '1',
+                type: params.get('type') || 'pdf',
+                file: params.get('file') || '',
+                title: params.get('title') || ''
+            };
+        }
+
+        const info = parseQueryString();
+        const fileUrl = info.file ? decodeURIComponent(info.file) : '';
+        const fileType = fileUrl ? fileUrl.split('.').pop().toLowerCase() : '';
+        const title = info.title ? decodeURIComponent(info.title) : info.category.replace(/-/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
+        const isFilePreview = Boolean(fileUrl);
+
+        document.getElementById('docTitle').textContent = `${title} — Preview`;
+        document.getElementById('docDescription').textContent = isFilePreview ? `Preview of the requested sample. Use WhatsApp after reviewing to request the full deliverable.` : `Type: ${info.type.toUpperCase()} sample preview for item ${parseInt(info.item, 10) + 1}. Use the WhatsApp button on the gallery page to request the full version.`;
+        document.getElementById('docTypeBadge').textContent = isFilePreview ? `${fileType.toUpperCase()} Preview` : `${info.type.toUpperCase()} Preview`;
+        document.getElementById('docName').textContent = isFilePreview ? title : `${title} Document Sample ${parseInt(info.item, 10) + 1}`;
+        document.getElementById('docText').textContent = isFilePreview ? `This preview is intentionally read-only and designed for quick review. It represents a ${fileType.toUpperCase()} document sample used to show structure and style without exposing a direct download option.` : `This preview is intentionally read-only and designed for quick review. It represents a ${info.type.toUpperCase()} document sample used to show structure, formatting, and key data without exposing a downloadable file.`;
+        const previewFooterText = `Preview generated for ${title}. Contact Eyiyce Studios through WhatsApp after reviewing this sample to receive the official file or a tailored deliverable.`;
+        document.getElementById('previewFooter').textContent = previewFooterText;
+        const previewWrapper = document.getElementById('docPreviewWrapper');
+        if (fileUrl && fileType === 'pdf') {
+            previewWrapper.innerHTML = `<iframe src="${fileUrl}" width="100%" height="100%" style="border:none;"></iframe>`;
+        } else if (fileUrl) {
+            previewWrapper.innerHTML = `<div class="doc-card"><p>Preview unavailable for this file type. <a href="${fileUrl}" target="_blank">Open the file in a new tab</a> or request it on WhatsApp.</p></div>`;
+        } else {
+            previewWrapper.innerHTML = `<div class="doc-card"><p>The preview file is not available. Use the portfolio gallery to select another sample or contact us via WhatsApp.</p></div>`;
+        }
+    </script>
+</body>
+</html>
