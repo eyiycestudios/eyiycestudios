@@ -3,9 +3,10 @@ const mk=(name,value,cls)=>{const n=document.createElement(name);if(value!=null)
 const add=(n,...children)=>{n.append(...children);return n};
 const button=(label,act,cls='btn')=>{const b=mk('button',label,cls);b.type='button';b.addEventListener('click',()=>act(b));return b};
 const msg=(t)=>mk('p',t,'hint');
-const current=location.hash.match(/^#(?:invite_token)=([^&]+)$/);
-let invitation=null;
-if(current){try{invitation=decodeURIComponent(current[1])}catch{}history.replaceState(null,'',location.pathname)}
+const rawHash=location.hash;
+const current=/^#(invite_token|recovery_token)=([A-Za-z0-9_.-]{8,4096})$/.exec(rawHash);
+let passwordFlow=current?{action:current[1]==='recovery_token'?'recover':'accept',token:current[2]}:null;
+if(/^#(?:invite_token|recovery_token)=/.test(rawHash))history.replaceState(null,'',location.pathname);
 let actor;
 const role=()=>actor.role;
 const is=(...k)=>role()==='owner'||k.includes(role());
@@ -23,19 +24,43 @@ function field(label,type,name,required=true){
 }
 function select(label,name,choices){const l=mk('label',label),s=mk('select');s.name=name;for(const [k,v] of choices){const o=mk('option',v);o.value=k;s.append(o)}l.append(s);return l}
 function login(){
- const box=mk('section',null,'access'),p=mk('div',null,'panel'),form=mk('form'),status=mk('p',null,'error');status.setAttribute('role','status');
- const password=field('Password','password','password');
- password.lastChild.autocomplete=invitation?'new-password':'current-password';if(invitation)password.lastChild.minLength=12;
- add(p,brand(),mk('h1',invitation?'Accept your invitation':'Sign in'),msg(invitation?'Set your own password. Use at least 12 characters.':'This workspace is private. Use the email you were invited with.'));
- if(!invitation){const input=field('Email','email','email');input.lastChild.autocomplete='username';form.append(input)}
- const submit=mk('button',invitation?'Create password':'Sign in','btn primary');submit.type='submit';
- add(form,password,submit,status);add(box,add(p,form));app.replaceChildren(box);
+ const flow=passwordFlow;
+ const box=mk('section',null,'access'),p=mk('div',null,'panel'),form=mk('form');
+ const status=mk('p',null,'error');status.setAttribute('role','status');
+ const heading=flow?.action==='recover'?'Reset your password':flow?'Set up your Studio Desk account':'Sign in';
+ const blurb=flow?.action==='recover'?'Choose a new password for your private Eyiyce Studios account.':flow?'You have been invited to Eyiyce Studios. Create your own password to activate your access.':'This workspace is private. Use the email you were invited with.';
+ const lockup=mk('header',null,'access-brand'),logo=mk('img');
+ logo.src='/img/eyiycestudioslogo.png';logo.alt='Eyiyce Studios';logo.width=116;logo.height=54;
+ add(lockup,logo,mk('span','STUDIO DESK / PRIVATE WORKSPACE','access-kicker'));
+ add(p,lockup,mk('h1',heading),msg(blurb));
+ if(!flow){const label=field('Email address','email','email');label.lastChild.autocomplete='username';form.append(label)}
+ const password=field(flow?'New password':'Password','password','password');password.lastChild.autocomplete=flow?'new-password':'current-password';password.lastChild.maxLength=256;
+ if(flow){password.lastChild.minLength=12;password.lastChild.setAttribute('aria-describedby','studio-password-hint')}
+ form.append(password);
+ if(flow){
+   const confirm=field('Confirm new password','password','confirmation');
+   confirm.lastChild.autocomplete='new-password';confirm.lastChild.minLength=12;confirm.lastChild.maxLength=256;
+   const hint=mk('p','Use at least 12 characters. Never share your password or this email link.','access-hint');hint.id='studio-password-hint';
+   add(form,hint,confirm);
+ }
+ const submit=mk('button',flow?.action==='recover'?'Save new password':flow?'Create password':'Sign in','btn primary');submit.type='submit';
+ add(form,submit,status);add(box,add(p,form));app.replaceChildren(box);
  form.addEventListener('submit',async e=>{
-  e.preventDefault();submit.disabled=true;status.textContent='';
-  const data=Object.fromEntries(new FormData(form)),token=invitation;
+  e.preventDefault();status.textContent='';
+  const data=Object.fromEntries(new FormData(form));
+  if(flow&&data.password!==data.confirmation){status.textContent='The two passwords do not match.';form.elements.confirmation.focus();return}
+  submit.disabled=true;
   form.elements.password.value='';
-  try{await api('session',token?{action:'accept',token,password:data.password}:{action:'login',...data});invitation=null;actor=(await api('session')).user;desk()}
-  catch(x){status.textContent=x.message}finally{submit.disabled=false}
+  if(flow)form.elements.confirmation.value='';
+  try{
+   await api('session',flow?{action:flow.action,token:flow.token,password:data.password}:{action:'login',email:data.email,password:data.password});
+   passwordFlow=null;
+   try{actor=(await api('session')).user;desk()}
+   catch{
+    login();
+    document.querySelector('.access [role="status"]').textContent=flow?'Your password was saved, but Studio Desk access could not be verified. Try signing in again or contact the site administrator.':'The account has no Studio Desk access. Contact the site administrator.';
+   }
+  }catch(x){status.textContent=x.message}finally{submit.disabled=false}
  });
 }
 function brand(){return add(mk('div',null,'brand'),mk('span','E','logo'),add(mk('div'),mk('b','Eyiyce Studios'),mk('small','Studio Desk')))}
@@ -232,4 +257,4 @@ async function audit(){
  const {staffChanges}=await api('audit');
  return section('Staff audit','Changes to workspace access. This is not a financial audit.',list(staffChanges.map(x=>row(x.active?'Access assigned':'Access revoked',[x.old_role,x.new_role,date(x.created_at)].filter(Boolean).join(' · ')))));
 }
-try{if(invitation)login();else{actor=(await api('session')).user;desk() } }catch{login()}
+try{if(passwordFlow)login();else{actor=(await api('session')).user;desk() } }catch{login()}

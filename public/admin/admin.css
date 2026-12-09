@@ -14,3 +14,11 @@ main{min-width:0}.topbar{display:flex;justify-content:space-between;align-items:
 .access {max-width:510px;margin: max(6vh,24px) auto;padding:0 16px}
 .access .panel{padding:26px}.access input,.entry-form input,.entry-form select,.entry-form textarea{display:block;width:100%;margin:5px 0 14px;border-radius:9px;border:1px solid #b5c5d0;background:#fff;padding:10px;color:#142a3c;font:inherit}
 .access label,.entry-form label{display:block;font-weight:700}.brand{overflow-wrap:anywhere}.record{white-space:pre-wrap;overflow-wrap:anywhere}.record-actions{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.error{color:#922737}.plain-link{color:inherit}.subtle{font-size:.85rem}.panel .row{width:100%;text-align:left}button{min-height:40px}.row-copy{min-width:0;overflow-wrap:anywhere}.row[open]{display:block}.row summary{cursor:pointer}.filters{display:flex;gap:8px;flex-wrap:wrap;padding:12px 20px}.pad{padding:14px 20px}
+.access .panel { padding: clamp(22px, 5vw, 34px); border-top: 5px solid #6a294a; }
+.access-brand {display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin:0 0 22px;}
+.access-brand img {display:block;object-fit:contain;object-position:left center;max-width:100%;}
+.access-kicker {font-size:.7rem;font-weight:800;letter-spacing:.11em;color:#6a294a;}
+.access h1 {font-size:clamp(1.45rem, 5.5vw, 2rem);margin:0 0 12px;line-height:1.16;}
+.access-hint {font-size:.88rem;color:#425565;margin:-5px 0 16px;}
+.access .btn.primary {width:100%;margin-top:4px;}
+.access .error {margin:10px 0 0;}

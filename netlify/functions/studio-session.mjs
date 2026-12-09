@@ -10,7 +10,7 @@ export function makeSession({authorize,identity,origin,configured}){
   if(!isStudioOrigin(request,origin))return json({ok:false,error:"Open sign-in on the Studio Desk domain."},403);
   if(!configured())return json({ok:false,error:"Studio Desk sign-in is not configured yet."},503);
   const b=await tinyJson(request,9000);
-  if(!b||!["login","accept","logout"].includes(b.action))return json({ok:false,error:"Invalid sign-in request."},400);
+  if(!b||!["login","accept","recover","logout"].includes(b.action))return json({ok:false,error:"Invalid sign-in request."},400);
   try{
    const api=await identity();
    if(b.action==="logout"){await api.logout();return json({ok:true});}
@@ -20,12 +20,13 @@ export function makeSession({authorize,identity,origin,configured}){
     const email=emailOf(b.email);if(!email)return json({ok:false,error:"Enter your invitation email."},422);
     await api.login(email,pw);
    }else{
-    if(typeof b.token!=="string"||b.token.length<8||b.token.length>4096||/\s/.test(b.token)||pw.length<12)
-      return json({ok:false,error:"Use a valid invitation and a password of at least 12 characters."},422);
-    await api.acceptInvite(b.token,pw);
+    if(typeof b.token!=="string"||!/^([A-Za-z0-9_.-]{8,4096})$/.test(b.token)||pw.length<12)
+      return json({ok:false,error:"Use a valid email link and a password of at least 12 characters."},422);
+    if(b.action==="recover")await api.recoverPassword(b.token,pw);
+    else await api.acceptInvite(b.token,pw);
    }
    return json({ok:true});
-  }catch{return json({ok:false,error:"Could not sign in. Check your invitation or password."},401)}
+  }catch{return json({ok:false,error:b.action==="login"?"Could not sign in. Check your email and password.":"This email link is invalid or expired. Ask for a fresh link."},401)}
  };
 }
 export default makeSession({authorize:authorizeStudio,identity:()=>import("@netlify/identity"),origin:process.env.EYIYCE_STUDIO_ORIGIN,
