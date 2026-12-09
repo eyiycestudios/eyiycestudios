@@ -1,0 +1,38 @@
+{
+  "slug": "replace-with-venue-event-2026",
+  "title": "Example only: event title",
+  "headline": "Example only: event headline",
+  "summary": "Describe the event in one source-checked sentence.",
+  "startDate": "2099-01-01",
+  "endDate": "2099-01-02",
+  "checkedDate": "2098-12-31",
+  "location": "Verified venue and town, or Online",
+  "source": {
+    "label": "Official organizer programme",
+    "url": "https://example.invalid/replace-with-event-page",
+    "evidence": "Summarize where the organizer confirms dates, venue and programme. Never publish this example."
+  },
+  "intro": "Replace this with a fact-checked introduction based on the organizer's programme.",
+  "sections": [
+    {
+      "heading": "What to expect",
+      "body": "Describe what the organizer has actually announced."
+    },
+    {
+      "heading": "How to join",
+      "body": "Explain registration, accessibility and any confirmed practical details."
+    }
+  ],
+  "images": [
+    {
+      "title": "File:Replace with verified original Commons photo one.jpg",
+      "alt": "Describe what the first image really shows",
+      "caption": "Name the subject and why it gives context for the event."
+    },
+    {
+      "title": "File:Replace with verified original Commons photo two.jpg",
+      "alt": "Describe what the second image really shows",
+      "caption": "Label the context clearly and do not imply event coverage."
+    }
+  ]
+}

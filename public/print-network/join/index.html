@@ -5,41 +5,80 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="Submit your printing business for review by the Eyiyce Studios Print Network.">
     <title>List your print business | Eyiyce Studios</title>
-    <link rel="stylesheet" href="./join.css">
+    <link rel="stylesheet" href="/css/printer-application.css">
+    <script type="module" src="/js/printer-application.js"></script>
 </head>
-<body>
-    <main>
-        <a class="back" href="../index.html">&larr; Print Network</a>
-        <h1>List your print business</h1>
-        <p>Tell Eyiyce Studios about your printing business in Cameroon. We review requests before adding listings to the Print Network.</p>
-
-        <form name="print-network-printer-submission" method="post" action="/print-network/join/received/" data-netlify="true" netlify-honeypot="bot-field" aria-describedby="privacy-notice">
-            <input type="hidden" name="form-name" value="print-network-printer-submission">
-            <p hidden><label>Leave this blank <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
-
-            <label>Business name
-                <input name="business_name" autocomplete="organization" maxlength="120" required>
-            </label>
-            <label>Town or city
-                <input name="town" autocomplete="address-level2" maxlength="100" required>
-            </label>
-            <label>Contact name
-                <input name="contact_name" autocomplete="name" maxlength="120" required>
-            </label>
-            <label>Contact email
-                <input type="email" name="email" autocomplete="email" maxlength="254" required>
-            </label>
-            <label>Phone or WhatsApp <span>(optional)</span>
-                <input type="tel" name="phone" autocomplete="tel" maxlength="32">
-            </label>
-            <label>Business website <span>(optional)</span>
-                <input type="url" name="website" autocomplete="url" maxlength="500" placeholder="https://" pattern="https?://.+">
-            </label>
-            <label class="full-width">Printing services
-                <textarea name="services" rows="5" maxlength="1500" required></textarea>
-            </label>
-            <p id="privacy-notice" class="full-width">Eyiyce Studios uses these details to review your request and contact you about it. Your submission is kept private during review. Read our <a href="../../privacypolicy.html">privacy policy</a>.</p>
-            <button type="submit">Submit business for review</button>
+<body class="printer-application">
+    <main class="application-shell">
+        <a class="application-back" href="/print-network/">&larr; Back to Print Network</a>
+        <header class="application-hero">
+            <p class="application-kicker">EYIYCE STUDIOS / CAMEROON</p>
+            <h1>List your print business</h1>
+            <p>Tell us what you print and show us your work. We review every application before adding it to the Print Network.</p>
+            <ul class="application-badges" aria-label="Before you start">
+                <li>6–10 photos</li><li>WhatsApp number</li><li>Private review</li>
+            </ul>
+        </header>
+        <noscript><p class="application-notice">Enable JavaScript and refresh this page to upload photos and submit your application. No information has been sent.</p></noscript>
+        <p id="application-loading" class="application-notice">If the form doesn’t appear, refresh with JavaScript enabled.</p>
+        <form id="printer-application-form" method="post" action="/api/print-network/apply" aria-describedby="application-privacy" hidden>
+            <p hidden><label>Leave this blank <input name="bot_field" tabindex="-1" autocomplete="off"></label></p>
+            <fieldset class="application-section">
+                <legend><span aria-hidden="true">01</span> Your business</legend>
+                <div class="application-grid">
+                    <label>Business name
+                        <input name="business_name" autocomplete="organization" maxlength="120" required>
+                    </label>
+                    <label>Town or city
+                        <input name="town" autocomplete="address-level2" maxlength="100" required>
+                    </label>
+                    <label class="application-wide">Printing services
+                        <textarea name="services" rows="4" maxlength="1500" placeholder="For example: business cards, large-format banners, screen printing" required></textarea>
+                    </label>
+                    <label class="application-wide">Business website <span class="application-optional">(optional)</span>
+                        <input type="url" name="website" autocomplete="url" maxlength="500" placeholder="https://">
+                    </label>
+                </div>
+            </fieldset>
+            <fieldset class="application-section">
+                <legend><span aria-hidden="true">02</span> How we can reach you</legend>
+                <div class="application-grid">
+                    <label>Contact name
+                        <input name="contact_name" autocomplete="name" maxlength="120" required>
+                    </label>
+                    <label>Contact email
+                        <input type="email" name="contact_email" autocomplete="email" maxlength="254" required>
+                    </label>
+                    <label>WhatsApp number
+                        <input type="tel" name="whatsapp" autocomplete="tel" maxlength="32" aria-describedby="application-whatsapp-hint" required>
+                        <span id="application-whatsapp-hint" class="application-help">Use your nine-digit Cameroon number or include your country code, for example +237 6XX XXX XXX.</span>
+                    </label>
+                    <label>Alternate phone <span class="application-optional">(optional)</span>
+                        <input type="tel" name="phone" maxlength="32">
+                    </label>
+                    <label class="application-checkbox application-wide">
+                        <input type="checkbox" name="publish_whatsapp">
+                        <span>Show this WhatsApp number on my public listing <span class="application-optional">(optional)</span>. We won’t publish it before approval.</span>
+                    </label>
+                </div>
+            </fieldset>
+            <fieldset class="application-section">
+                <legend><span aria-hidden="true">03</span> Photos of your work</legend>
+                <p id="application-photo-hint" class="application-help">Add 6–10 JPG, PNG or WebP photos of your best work, equipment or shop. Put your best photo first. Select files up to 20 MB each; we resize them before sending.</p>
+                <label for="application-photos" class="application-file-label">Choose photos</label>
+                <input type="file" id="application-photos" name="photos" accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp" aria-describedby="application-photo-hint application-photo-status" multiple>
+                <p id="application-photo-status" class="application-count" role="status">0 of 10 photos added. At least 6 required.</p>
+                <p id="application-photo-error" class="application-error" role="alert" hidden></p>
+                <ol id="application-photo-list" class="application-photo-list" aria-label="Photo order"></ol>
+                <label class="application-checkbox">
+                    <input type="checkbox" name="photo_consent" required>
+                    <span>I have permission to share these photos with Eyiyce Studios for private review. We’ll ask before publishing any of them.</span>
+                </label>
+            </fieldset>
+            <p id="application-privacy" class="application-help application-privacy">Your application stays private during review. We use your contact details only to review and follow up on your request. <a href="/privacypolicy.html">Read our privacy policy</a>.</p>
+            <p id="application-error" class="application-error" role="alert" tabindex="-1" hidden></p>
+            <button type="submit" class="application-submit">Submit business for review <span aria-hidden="true">&rarr;</span></button>
+            <p id="application-submit-status" role="status" class="application-help application-submit-status"></p>
         </form>
     </main>
 </body>

@@ -1067,7 +1067,7 @@ h6 {
 
 .contact .form button[type="submit"] {
     color: #ffffff;
-    background: #888888;
+    background: #666666;
     border-radius: 0;
 }
 
@@ -1392,4 +1392,36 @@ h6 {
     .flagship-pricing .flagship-package-visual { grid-template-columns:1fr; text-align:center; }
     .flagship-pricing .flagship-package-visual img { height:210px; max-width:300px; margin:auto; }
     .flagship-pricing .flagship-usd { font-size:42px; }
+}
+
+/* Keep shared landing-page typography inside narrow phone layouts. */
+@media (max-width: 575.98px) {
+    .section-header h2 {
+        font-size: clamp(1.5rem, 7vw, 2rem);
+        letter-spacing: .06em;
+        overflow-wrap: anywhere;
+    }
+
+    .header .carousel-content h2 {
+        font-size: clamp(1.85rem, 8vw, 2.6rem);
+        letter-spacing: .035em;
+        overflow-wrap: anywhere;
+    }
+
+    .counters h2 {
+        font-size: clamp(2rem, 10vw, 3.2rem);
+        letter-spacing: .025em;
+    }
+
+    .about .about-content,
+    .single .single-content {
+        width: calc(100% - 1rem);
+        margin-top: -2.5rem;
+        padding: 1.125rem;
+    }
+
+    .about .about-content h2,
+    .single .single-content h2 {
+        overflow-wrap: anywhere;
+    }
 }
